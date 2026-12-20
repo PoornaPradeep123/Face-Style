@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaceStyle | Personalized Fashion</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">FaceStyle</div>
+    <p>Your Personal Fashion Shopping Experience</p>
+</header>
+
+<main class="container">
+
+    <section class="intro">
+        <h1>Welcome, {{ current_user.username }}!</h1>
+        <p>Discover fashion selected using your preferences.</p>
+    </section>
+
+    <section class="recommendation-form">
+
+        <h2>Your Personal Profile</h2>
+
+        <p><strong>Email:</strong> {{ current_user.email }}</p>
+
+        <p>
+            <strong>Saved face shape:</strong>
+            {{ (current_user.face_shape or "Not available")|title }}
+        </p>
+
+        <p>Your face shape was saved during registration. No new scan is required.</p>
+
+    </section>
+
+    <section class="recommendation-form">
+
+        <h2>Choose Your Fashion Collection</h2>
+
+        <label for="fashionPreference">Fashion collection</label>
+
+        <select id="fashionPreference">
+            <option value="men">Men's Fashion</option>
+            <option value="women">Women's Fashion</option>
+            <option value="unisex">Unisex Fashion</option>
+        </select>
+
+        <button type="button" id="applyFashionPreference">
+            Show My Fashion Collection
+        </button>
+
+        <p id="recommendationMessage" aria-live="polite">
+            Loading fashion products...
+        </p>
+
+    </section>
+
+    <section class="recommendation-form">
+
+        <h2>Your Fashion Recommendations</h2>
+
+        <div id="recommendedProducts"
+             class="product-grid"
+             aria-live="polite">
+        </div>
+
+    </section>
+
+    <form id="logoutForm">
+        <button type="submit" class="logout-button">
+            Logout
+        </button>
+    </form>
+
+    <p id="logoutMessage"></p>
+
+</main>
+
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+
+</body>
+</html>

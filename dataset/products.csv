@@ -1,0 +1,42 @@
+
+name,category,audience,age_groups,brand,description,tags,face_shapes,sizes,occasion,price
+Floral Summer Dress,dresses,women,18-24|25-34,StyleHub,Lightweight floral summer dress,floral casual summer elegant,all,S|M|L,casual,1499
+Elegant Party Dress,dresses,women,18-24|25-34|35-44,UrbanStyle,Modern elegant party dress,elegant party fashion,all,S|M|L|XL,party,2499
+Maxi Dress,dresses,women,18-24|25-34|35-44,TrendyWear,Long comfortable maxi dress,comfortable floral modern,all,S|M|L|XL,casual,1899
+Bodycon Dress,dresses,women,18-24|25-34,StyleHub,Fitted modern bodycon dress,modern party stylish,all,S|M|L,party,1799
+Midi Dress,dresses,women,25-34|35-44|45-59,ClassicWear,Classic midi length dress,classic elegant office,all,S|M|L|XL,office,1999
+Denim Jeans,women_pants,women,18-24|25-34|35-44,DenimCo,Everyday straight fit denim jeans,casual denim comfortable,all,28|30|32|34|36,casual,1299
+Wide Leg Pants,women_pants,women,18-24|25-34|35-44,UrbanStyle,Modern wide leg trousers,modern relaxed office,all,28|30|32|34,office,1599
+Formal Trousers,women_pants,women,25-34|35-44|45-59,ClassicWear,Tailored formal trousers,formal classic office,all,28|30|32|34|36,office,1699
+Cargo Pants,women_pants,women,18-24|25-34,StreetMode,Comfortable cargo trousers,streetwear casual trendy,all,28|30|32|34,casual,1399
+Jogger Pants,women_pants,women,18-24|25-34|35-44,ActiveLife,Soft cotton jogger pants,sporty comfortable casual,all,S|M|L|XL,sports,999
+Casual Top,women_tops,women,18-24|25-34,StyleHub,Simple everyday casual top,minimal casual lightweight,all,S|M|L,casual,699
+Formal Blouse,women_tops,women,25-34|35-44|45-59,ClassicWear,Professional formal blouse,elegant formal office,all,S|M|L|XL,office,1199
+Oversized T Shirt,women_tops,women,18-24|25-34,StreetMode,Relaxed oversized cotton T shirt,oversized casual streetwear,all,S|M|L|XL,casual,599
+Crop Top,women_tops,women,18-24|25-34,TrendyWear,Modern casual crop top,modern trendy party,all,XS|S|M|L,party,499
+Cotton Kurti,ethnic_wear,women,18-24|25-34|35-44|45-59,EthnicStyle,Comfortable printed cotton kurti,traditional cotton comfortable,all,S|M|L|XL,traditional,899
+Traditional Saree,ethnic_wear,women,25-34|35-44|45-59|60+,EthnicStyle,Traditional occasion saree,elegant traditional festive,all,Free Size,traditional,2499
+Men Casual Shirt,men_shirts,men,18-24|25-34|35-44,UrbanMan,Comfortable everyday casual shirt,casual cotton modern,all,S|M|L|XL,casual,999
+Formal Shirt,men_shirts,men,25-34|35-44|45-59,ClassicMan,Professional formal shirt,formal office classic,all,S|M|L|XL,office,1299
+Denim Shirt,men_shirts,men,18-24|25-34,DenimCo,Classic denim button shirt,denim casual trendy,all,S|M|L|XL,casual,1199
+Polo T Shirt,men_shirts,men,18-24|25-34|35-44|45-59,SportStyle,Classic cotton polo T shirt,classic casual cotton,all,S|M|L|XL,sports,799
+Oversized T Shirt Men,men_shirts,men,18-24|25-34,StreetMode,Relaxed oversized streetwear T shirt,oversized streetwear casual,all,S|M|L|XL,casual,649
+Slim Fit Jeans,men_pants,men,18-24|25-34|35-44,DenimCo,Slim fit everyday denim jeans,denim casual modern,all,30|32|34|36|38,casual,1499
+Regular Fit Jeans,men_pants,men,25-34|35-44|45-59,ClassicMan,Comfortable regular fit jeans,comfortable classic denim,all,30|32|34|36|38,casual,1399
+Formal Trousers Men,men_pants,men,25-34|35-44|45-59,ClassicMan,Tailored formal office trousers,formal professional classic,all,30|32|34|36|38,office,1599
+Cargo Pants Men,men_pants,men,18-24|25-34,StreetMode,Relaxed cargo pants with pockets,streetwear casual utility,all,30|32|34|36,casual,1299
+Track Pants Men,men_pants,men,18-24|25-34|35-44|45-59,ActiveLife,Comfortable sports track pants,sports lightweight comfortable,all,S|M|L|XL,sports,899
+Men Casual Jacket,men_jackets,men,18-24|25-34|35-44,UrbanMan,Modern casual jacket,casual modern stylish,all,S|M|L|XL,casual,2299
+Men Formal Blazer,men_jackets,men,25-34|35-44|45-59,ClassicMan,Professional fitted formal blazer,formal elegant office,all,S|M|L|XL,office,3499
+Men Traditional Kurta,ethnic_wear,men,18-24|25-34|35-44|45-59,EthnicStyle,Traditional cotton kurta,traditional cotton festive,all,S|M|L|XL,traditional,1299
+Unisex Hoodie,unisex_tops,unisex,13-17|18-24|25-34,StreetMode,Comfortable oversized unisex hoodie,oversized casual winter,all,S|M|L|XL,casual,1299
+Unisex Sweatshirt,unisex_tops,unisex,13-17|18-24|25-34|35-44,ActiveLife,Soft everyday sweatshirt,comfortable casual minimal,all,S|M|L|XL,casual,999
+Unisex Sneakers,footwear,unisex,13-17|18-24|25-34|35-44,StepUp,Everyday casual sneakers,casual sporty lightweight,all,6|7|8|9|10|11,casual,1999
+Women's Sandals,footwear,women,18-24|25-34|35-44|45-59,StepUp,Comfortable everyday sandals,casual comfortable elegant,all,5|6|7|8|9,casual,899
+Men Formal Shoes,footwear,men,25-34|35-44|45-59,ClassicMan,Formal leather style shoes,formal office classic,all,7|8|9|10|11,office,2499
+Sports Shoes,footwear,unisex,13-17|18-24|25-34|35-44,ActiveLife,Lightweight sports shoes,sports running comfortable,all,5|6|7|8|9|10|11,sports,2299
+Classic Sunglasses,accessories,unisex,18-24|25-34|35-44|45-59,SunStyle,Classic sunglasses,classic minimal fashion,oval|round|square,Free Size,casual,999
+Round Sunglasses,accessories,unisex,18-24|25-34,SunStyle,Modern round sunglasses,modern vintage stylish,square|oblong,Free Size,casual,1199
+Women's Handbag,bags,women,18-24|25-34|35-44|45-59,StyleHub,Everyday shoulder handbag,elegant casual fashion,all,Free Size,casual,1799
+Men's Backpack,bags,men,13-17|18-24|25-34|35-44,UrbanMan,Daily use travel backpack,travel casual practical,all,Free Size,casual,1499
+Classic Wrist Watch,watches,unisex,18-24|25-34|35-44|45-59|60+,TimeStyle,Classic everyday wristwatch,minimal classic elegant,all,Free Size,formal,1999

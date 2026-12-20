@@ -1,0 +1,14 @@
+
+
+Flask
+Flask-SQLAlchemy
+Flask-Login
+Flask-WTF
+webauthn
+opencv-python
+mediapipe
+numpy
+pandas
+scikit-learn
+Pillow
+python-dotenv

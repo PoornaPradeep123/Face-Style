@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FaceStyle | Discover Your Fashion</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="fashion-body">
+
+    <!-- NAVIGATION -->
+    <header class="shop-header">
+        <a href="/" class="shop-logo">FaceStyle<span>.</span></a>
+
+        <nav class="shop-nav">
+            <a href="#home">Home</a>
+            <a href="#recommendations">Recommendations</a>
+            <a href="#categories">Categories</a>
+            <a href="#ai-stylist">AI Stylist</a>
+        </nav>
+
+        <div class="shop-actions">
+            <a href="#recommendations" class="shop-link">Discover Style</a>
+
+            <form action="{{ url_for('logout') }}" method="POST">
+                <button type="submit" class="shop-logout">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="fashion-hero" id="home">
+
+            <div class="hero-content">
+
+                <p class="hero-tag">THE FUTURE OF PERSONAL FASHION</p>
+
+                <h1>Fashion that<br>
+                    <span>understands you.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover clothing, accessories and styles
+                    selected around your preferences, face shape
+                    and lifestyle.
+                </p>
+
+                <a href="#recommendations" class="hero-button">
+                    Explore Your Style →
+                </a>
+
+            </div>
+
+            <div class="hero-image">
+                <img
+                    src="https://images.unsplash.com/photo-1539109136881-3be0616a9b4d?w=1000"
+                    alt="Fashion model wearing an elegant outfit"
+                >
+            </div>
+
+        </section>
+
+        <!-- CATEGORY SECTION -->
+        <section class="category-section" id="categories">
+
+            <div class="section-heading">
+                <p class="section-label">EXPLORE COLLECTIONS</p>
+                <h2>Find your fashion</h2>
+            </div>
+
+            <div class="category-grid">
+
+                <a href="#recommendations" class="category-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700"
+                        alt="Women's fashion"
+                    >
+                    <span>Women's Fashion</span>
+                </a>
+
+                <a href="#recommendations" class="category-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=700"
+                        alt="Men's fashion"
+                    >
+                    <span>Men's Fashion</span>
+                </a>
+
+                <a href="#recommendations" class="category-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700"
+                        alt="Fashion accessories"
+                    >
+                    <span>Accessories</span>
+                </a>
+
+                <a href="#recommendations" class="category-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=700"
+                        alt="Fashion footwear"
+                    >
+                    <span>Footwear</span>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- AI RECOMMENDATION SECTION -->
+        <section class="ai-section" id="recommendations">
+
+            <div class="section-heading">
+                <p class="section-label">PERSONALIZED FOR YOU</p>
+                <h2>Build your perfect look</h2>
+                <p>
+                    Tell us what you like. Our recommendation system
+                    will find matching fashion products.
+                </p>
+            </div>
+
+            <div class="recommendation-panel">
+
+                <form id="recommendationForm">
+
+                    <div class="form-heading">
+                        <h3>Your style preferences</h3>
+                        <p>Customize your fashion recommendations.</p>
+                    </div>
+
+                    <div class="fashion-form-grid">
+
+                        <div class="fashion-field">
+                            <label for="audience">Shop for</label>
+                            <select id="audience" required>
+                                <option value="women">Women</option>
+                                <option value="men">Men</option>
+                                <option value="unisex">Unisex</option>
+                            </select>
+                        </div>
+
+                        <div class="fashion-field">
+                            <label for="ageGroup">Age group</label>
+                            <select id="ageGroup" required>
+                                <option value="13-17">13–17</option>
+                                <option value="18-24" selected>18–24</option>
+                                <option value="25-34">25–34</option>
+                                <option value="35-44">35–44</option>
+                                <option value="45-59">45–59</option>
+                                <option value="60+">60+</option>
+                            </select>
+                        </div>
+
+                        <div class="fashion-field">
+                            <label for="category">Product category</label>
+                            <select id="category" required>
+                                <option value="dresses">Women's Dresses</option>
+                                <option value="women_pants">Women's Pants</option>
+                                <option value="women_tops">Women's Tops</option>
+                                <option value="men_shirts">Men's Shirts</option>
+                                <option value="men_pants">Men's Pants</option>
+                                <option value="men_jackets">Men's Jackets</option>
+                                <option value="unisex_tops">Unisex Tops</option>
+                                <option value="ethnic_wear">Ethnic Wear</option>
+                                <option value="footwear">Footwear</option>
+                                <option value="accessories">Accessories</option>
+                                <option value="bags">Bags</option>
+                                <option value="watches">Watches</option>
+                            </select>
+                        </div>
+
+                        <div class="fashion-field">
+                            <label for="size">Size</label>
+                            <select id="size">
+                                <option value="all">Any size</option>
+                                <option value="XS">XS</option>
+                                <option value="S">S</option>
+                                <option value="M">M</option>
+                                <option value="L">L</option>
+                                <option value="XL">XL</option>
+                                <option value="28">28</option>
+                                <option value="30">30</option>
+                                <option value="32">32</option>
+                                <option value="34">34</option>
+                                <option value="Free Size">Free Size</option>
+                            </select>
+                        </div>
+
+                        <div class="fashion-field">
+                            <label for="occasion">Occasion</label>
+                            <select id="occasion">
+                                <option value="all">Any occasion</option>
+                                <option value="casual">Casual</option>
+                                <option value="office">Office</option>
+                                <option value="party">Party</option>
+                                <option value="traditional">Traditional</option>
+                                <option value="sports">Sports</option>
+                            </select>
+                        </div>
+
+                        <div class="fashion-field">
+                            <label for="maxPrice">Maximum budget (₹)</label>
+                            <input
+                                type="number"
+                                id="maxPrice"
+                                min="0"
+                                max="10000000"
+                                placeholder="Your budget"
+                            >
+                        </div>
+
+                        <div class="fashion-field full-width">
+                            <label for="preferences">Describe your preferred style</label>
+                            <input
+                                type="text"
+                                id="preferences"
+                                placeholder="Example: modern, elegant, comfortable"
+                            >
+                        </div>
+
+                    </div>
+
+                    <!-- FACE ANALYSIS -->
+                    <div class="face-analysis-box" id="ai-stylist">
+
+                        <div>
+                            <p class="section-label">AI STYLE ASSISTANT</p>
+                            <h3>Discover your face shape</h3>
+                            <p>
+                                Upload a clear front-facing photo to
+                                estimate your face shape and receive
+                                additional styling suggestions.
+                            </p>
+                        </div>
+
+                        <label for="facePhoto" class="upload-label">
+                            Upload your photo
+                        </label>
+
+                        <input
+                            type="file"
+                            id="facePhoto"
+                            accept="image/jpeg,image/png,image/webp"
+                        >
+
+                        <button type="button" id="analyzeButton">
+                            Analyze Face Shape
+                        </button>
+
+                        <p id="faceResult"></p>
+
+                        <input
+                            type="hidden"
+                            id="faceShape"
+                            value="unknown"
+                        >
+
+                        <p class="face-privacy-note">
+                            Face analysis is optional. The estimate
+                            is for styling suggestions, not identity
+                            verification.
+                        </p>
+
+                    </div>
+
+                    <button type="submit" id="recommendButton"
+                            class="recommend-submit">
+                        Find My Fashion Recommendations →
+                    </button>
+
+                </form>
+
+                <p id="statusMessage"></p>
+
+            </div>
+
+        </section>
+
+        <!-- PRODUCT RESULTS -->
+        <section class="product-results-section">
+
+            <div class="section-heading">
+                <p class="section-label">YOUR PERSONAL COLLECTION</p>
+                <h2>Your recommendations</h2>
+                <p>Fashion suggestions based on your selected preferences.</p>
+            </div>
+
+            <div id="results" class="results-grid">
+
+                <div class="empty-results">
+                    <h3>Your style journey starts here.</h3>
+                    <p>
+                        Choose your preferences above and discover
+                        your personalized fashion collection.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="shop-footer">
+            <a href="#home" class="shop-logo">FaceStyle<span>.</span></a>
+
+            <p>
+                AI-powered personalized fashion recommendations.
+            </p>
+
+            <p>© 2026 FaceStyle. All rights reserved.</p>
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

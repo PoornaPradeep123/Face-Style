@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | FaceStyle</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}?v=5">
+</head>
+
+<body class="auth-body">
+
+    <main class="auth-page">
+
+        <section class="auth-visual">
+            <div class="visual-overlay">
+
+                <a href="{{ url_for('login') }}" class="brand-logo">
+                    FaceStyle<span>.</span>
+                </a>
+
+                <div class="visual-content">
+                    <p class="visual-label">YOUR STYLE. YOUR IDENTITY.</p>
+
+                    <h1>
+                        Create your style.<br>
+                        <span>Define yourself.</span>
+                    </h1>
+
+                    <p>
+                        Discover personalized fashion recommendations
+                        powered by AI.
+                    </p>
+                </div>
+
+                <p class="visual-footer">
+                    Fashion meets artificial intelligence.
+                </p>
+
+            </div>
+        </section>
+
+        <section class="auth-form-section">
+
+            <div class="auth-card">
+
+                <div class="mobile-logo">
+                    FaceStyle<span>.</span>
+                </div>
+
+                <p class="form-label">JOIN FACESTYLE</p>
+
+                <h2>Create your account</h2>
+
+                <p class="auth-subtitle">
+                    Enter your email and complete one live face scan
+                    to create your personalized style profile.
+                </p>
+
+                <form id="registerForm">
+
+                    <label for="email">Email address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <div class="face-analysis-box">
+
+                        <h3>One-time Live Face Scan</h3>
+
+                        <video
+                            id="faceCamera"
+                            autoplay
+                            muted
+                            playsinline
+                            width="100%"
+                        ></video>
+
+                        <canvas id="faceCanvas" hidden></canvas>
+
+                        <button type="button" id="startCameraButton">
+                            <i class="camera-icon"></i>
+                            Start Face Scan
+                        </button>
+
+                        <p
+                            id="registrationFaceMessage"
+                            class="auth-message"
+                            aria-live="polite"
+                        >
+                            Allow camera access to begin.
+                        </p>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="registerButton"
+                        disabled
+                    >
+                        Verify Face & Create Account
+                    </button>
+
+                    <p
+                        id="registerMessage"
+                        class="auth-message"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+                <div class="passkey-section">
+
+                    <div class="passkey-divider">
+                        <span>SECURE YOUR ACCOUNT</span>
+                    </div>
+
+                    <div class="face-analysis-box">
+
+                        <h3>Optional device passkey</h3>
+
+                        <p>
+                            After registration, you can set up Windows Hello,
+                            Face ID or another supported device passkey.
+                        </p>
+
+                        <p>
+                            You won't need another face scan
+                            for ordinary login.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <p class="auth-footer">
+                    Already have an account?
+                    <a href="{{ url_for('login') }}">Sign in</a>
+                </p>
+
+                <p class="auth-security">
+                    Secure authentication · FaceStyle
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='auth.js') }}"></script>
+
+</body>
+</html>
