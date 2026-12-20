@@ -8,19 +8,26 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from flask import Flask, jsonify, redirect, render_template, request, session, url_for
-from flask_login import LoginManager, current_user, login_required, login_user, logout_user
+from flask_login import (
+    LoginManager,
+    current_user,
+    login_required,
+    login_user,
+    logout_user,
+)
 from flask_mail import Mail, Message
 from sqlalchemy import inspect, text
 from werkzeug.security import generate_password_hash
 
-from database import db, Product, User
+from database import Product, User, db
 from face_detection import FaceDetection
-from recommendation import recommend_products
 
 load_dotenv()
 
 app = Flask(__name__)
-app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "development-only-change-this-secret")
+app.config["SECRET_KEY"] = os.environ.get(
+    "SECRET_KEY", "development-only-change-this-secret"
+)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///products.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
@@ -33,7 +40,9 @@ app.config["MAIL_PASSWORD"] = os.environ.get("MAIL_PASSWORD")
 app.config["MAIL_DEFAULT_SENDER"] = os.environ.get("MAIL_USERNAME")
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
-app.config["SESSION_COOKIE_SECURE"] = False  # Local HTTP only; enable for HTTPS deployment.
+app.config["SESSION_COOKIE_SECURE"] = (
+    False  # Local HTTP only; enable for HTTPS deployment.
+)
 
 db.init_app(app)
 mail = Mail(app)
@@ -58,9 +67,7 @@ def update_database():
 
     with db.engine.begin() as connection:
         if inspector.has_table("users"):
-            user_columns = {
-                column["name"] for column in inspector.get_columns("users")
-            }
+            user_columns = {column["name"] for column in inspector.get_columns("users")}
             new_user_columns = {
                 "phone_number": "VARCHAR(20)",
                 "face_shape": "VARCHAR(30)",
@@ -69,15 +76,19 @@ def update_database():
             }
             for column_name, column_type in new_user_columns.items():
                 if column_name not in user_columns:
-                    connection.execute(text(
-                        f"ALTER TABLE users ADD COLUMN {column_name} {column_type}"
-                    ))
+                    connection.execute(
+                        text(
+                            f"ALTER TABLE users ADD COLUMN {column_name} {column_type}"
+                        )
+                    )
                     print(f"Added users.{column_name} column.")
 
-            connection.execute(text(
-                "CREATE UNIQUE INDEX IF NOT EXISTS "
-                "uq_users_phone_number ON users (phone_number)"
-            ))
+            connection.execute(
+                text(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS "
+                    "uq_users_phone_number ON users (phone_number)"
+                )
+            )
 
         if inspector.has_table("products"):
             product_columns = {
@@ -95,9 +106,11 @@ def update_database():
             }
             for column_name, column_type in new_product_columns.items():
                 if column_name not in product_columns:
-                    connection.execute(text(
-                        f"ALTER TABLE products ADD COLUMN {column_name} {column_type}"
-                    ))
+                    connection.execute(
+                        text(
+                            f"ALTER TABLE products ADD COLUMN {column_name} {column_type}"
+                        )
+                    )
                     print(f"Added products.{column_name} column.")
 
     print("Database update completed.")
@@ -122,8 +135,17 @@ def load_products():
 
         reader.fieldnames = [field.strip().lower() for field in reader.fieldnames]
         required_columns = {
-            "name", "category", "audience", "age_groups", "brand",
-            "description", "tags", "face_shapes", "sizes", "occasion", "price",
+            "name",
+            "category",
+            "audience",
+            "age_groups",
+            "brand",
+            "description",
+            "tags",
+            "face_shapes",
+            "sizes",
+            "occasion",
+            "price",
         }
         missing_columns = required_columns - set(reader.fieldnames)
         if missing_columns:
@@ -140,23 +162,25 @@ def load_products():
                 print(f"Skipping invalid price for {row.get('name')}")
                 continue
 
-            db.session.add(Product(
-                name=row["name"].strip(),
-                category=(row.get("category") or "").strip(),
-                audience=(row.get("audience") or "unisex").strip(),
-                age_groups=(row.get("age_groups") or "all").strip(),
-                brand=(row.get("brand") or "").strip(),
-                description=(row.get("description") or "").strip(),
-                tags=(row.get("tags") or "").strip(),
-                face_shapes=(row.get("face_shapes") or "all").strip(),
-                sizes=(row.get("sizes") or "all").strip(),
-                occasion=(row.get("occasion") or "casual").strip(),
-                price=price,
-                merchant=(row.get("merchant") or "").strip() or None,
-                product_url=(row.get("product_url") or "").strip() or None,
-                image_url=(row.get("image_url") or "").strip() or None,
-                availability=(row.get("availability") or "unknown").strip(),
-            ))
+            db.session.add(
+                Product(
+                    name=row["name"].strip(),
+                    category=(row.get("category") or "").strip(),
+                    audience=(row.get("audience") or "unisex").strip(),
+                    age_groups=(row.get("age_groups") or "all").strip(),
+                    brand=(row.get("brand") or "").strip(),
+                    description=(row.get("description") or "").strip(),
+                    tags=(row.get("tags") or "").strip(),
+                    face_shapes=(row.get("face_shapes") or "all").strip(),
+                    sizes=(row.get("sizes") or "all").strip(),
+                    occasion=(row.get("occasion") or "casual").strip(),
+                    price=price,
+                    merchant=(row.get("merchant") or "").strip() or None,
+                    product_url=(row.get("product_url") or "").strip() or None,
+                    image_url=(row.get("image_url") or "").strip() or None,
+                    availability=(row.get("availability") or "unknown").strip(),
+                )
+            )
             count += 1
 
         db.session.commit()
@@ -165,7 +189,11 @@ def load_products():
 
 @app.route("/")
 def home():
-    return render_template("index.html") if current_user.is_authenticated else render_template("login.html")
+    return (
+        render_template("index.html")
+        if current_user.is_authenticated
+        else render_template("login.html")
+    )
 
 
 @app.route("/dashboard")
@@ -192,9 +220,9 @@ def register():
 
         # Require one camera image from the registration scan.
         if photo is None or not photo.filename:
-            return jsonify({
-                "error": "Complete the live face scan before registering."
-            }), 400
+            return jsonify(
+                {"error": "Complete the live face scan before registering."}
+            ), 400
 
         if photo.mimetype not in {"image/jpeg", "image/png", "image/webp"}:
             return jsonify({"error": "Invalid camera image format."}), 415
@@ -202,9 +230,7 @@ def register():
         image_bytes = photo.read()
 
         if not image_bytes or len(image_bytes) > 5 * 1024 * 1024:
-            return jsonify({
-                "error": "Invalid image or image exceeds 5 MB."
-            }), 400
+            return jsonify({"error": "Invalid image or image exceeds 5 MB."}), 400
 
         # Estimate face shape once during registration.
         detector = None
@@ -214,23 +240,28 @@ def register():
             landmarks = detector.detect_face(image_bytes)
 
             if landmarks is None:
-                return jsonify({
-                    "error": "No face detected. Look directly at the camera and try again."
-                }), 422
+                return jsonify(
+                    {
+                        "error": "No face detected. Look directly at the camera and try again."
+                    }
+                ), 422
 
             face_shape = detector.get_face_shape(landmarks)
 
             if face_shape not in {
-                "oval", "round", "square",
-                "heart", "oblong", "diamond", "unknown"
+                "oval",
+                "round",
+                "square",
+                "heart",
+                "oblong",
+                "diamond",
+                "unknown",
             }:
                 face_shape = "unknown"
 
         except Exception:
             app.logger.exception("Registration face detection failed")
-            return jsonify({
-                "error": "Face detection failed. Please try again."
-            }), 500
+            return jsonify({"error": "Face detection failed. Please try again."}), 500
 
         finally:
             if detector is not None:
@@ -243,9 +274,7 @@ def register():
                 username=email,
                 email=email,
                 face_shape=face_shape,
-                password_hash=generate_password_hash(
-                    secrets.token_urlsafe(32)
-                )
+                password_hash=generate_password_hash(secrets.token_urlsafe(32)),
             )
 
             db.session.add(user)
@@ -253,22 +282,21 @@ def register():
 
             login_user(user)
 
-            return jsonify({
-                "message": "Your account was created successfully.",
-                "face_shape": face_shape,
-                "redirect": url_for("dashboard")
-            }), 201
+            return jsonify(
+                {
+                    "message": "Your account was created successfully.",
+                    "face_shape": face_shape,
+                    "redirect": url_for("dashboard"),
+                }
+            ), 201
 
         except Exception:
             db.session.rollback()
             app.logger.exception("Account creation failed")
 
-            return jsonify({
-                "error": "Account creation failed. Please try again."
-            }), 500
+            return jsonify({"error": "Account creation failed. Please try again."}), 500
 
     return render_template("register.html")
-
 
 
 @app.route("/login", methods=["GET", "POST"])
@@ -289,26 +317,28 @@ def login():
 
         if not app.config.get("MAIL_USERNAME") or not app.config.get("MAIL_PASSWORD"):
             app.logger.error("Email credentials are not configured.")
-            return jsonify({"error": "Email service is not configured. Check .env."}), 500
+            return jsonify(
+                {"error": "Email service is not configured. Check .env."}
+            ), 500
 
         otp = f"{secrets.randbelow(1_000_000):06d}"
-        otp_hash = hashlib.sha256(
-            (otp + app.config["SECRET_KEY"]).encode()
-        ).hexdigest()
+        otp_hash = hashlib.sha256((otp + app.config["SECRET_KEY"]).encode()).hexdigest()
         session["login_otp_hash"] = otp_hash
         session["login_otp_email"] = email
         session["login_otp_expiry"] = int(time.time()) + 300
         session["login_otp_attempts"] = 0
 
         try:
-            mail.send(Message(
-                subject="Your FaceStyle Login OTP",
-                recipients=[email],
-                body=(
-                    f"Your FaceStyle login verification code is: {otp}\n\n"
-                    "This code expires in 5 minutes. Do not share it with anyone."
-                ),
-            ))
+            mail.send(
+                Message(
+                    subject="Your FaceStyle Login OTP",
+                    recipients=[email],
+                    body=(
+                        f"Your FaceStyle login verification code is: {otp}\n\n"
+                        "This code expires in 5 minutes. Do not share it with anyone."
+                    ),
+                )
+            )
             return jsonify({**generic, "otp_required": True})
         except Exception:
             session.pop("login_otp_hash", None)
@@ -316,7 +346,9 @@ def login():
             session.pop("login_otp_expiry", None)
             session.pop("login_otp_attempts", None)
             app.logger.exception("OTP email delivery failed")
-            return jsonify({"error": "Could not send the OTP. Check your email configuration."}), 500
+            return jsonify(
+                {"error": "Could not send the OTP. Check your email configuration."}
+            ), 500
 
     return render_template("login.html")
 
@@ -374,20 +406,16 @@ def verify_login_otp():
 
     login_user(user)
 
-    return jsonify({
-        "message": "Login successful.",
-        "redirect": url_for("dashboard")
-    })
-
+    return jsonify({"message": "Login successful.", "redirect": url_for("dashboard")})
 
 
 @app.route("/logout", methods=["POST"])
 @login_required
 def logout():
     logout_user()
-    return jsonify({"message": "Logged out successfully.", "redirect": url_for("login")})
-
-
+    return jsonify(
+        {"message": "Logged out successfully.", "redirect": url_for("login")}
+    )
 
 
 @app.route("/fashion-catalogue")
@@ -405,19 +433,12 @@ def fashion_catalogue():
 
     preference = request.args.get("preference", "men").strip().lower()
 
-    allowed_preferences = {
-        "men": "men",
-        "women": "women",
-        "unisex": "unisex"
-    }
+    allowed_preferences = {"men": "men", "women": "women", "unisex": "unisex"}
 
     if preference not in allowed_preferences:
-        return jsonify({
-            "error": "Invalid fashion collection."
-        }), 400
+        return jsonify({"error": "Invalid fashion collection."}), 400
 
     try:
-
         with catalogue_path.open("r", encoding="utf-8") as file:
             products = json.load(file)
 
@@ -431,19 +452,12 @@ def fashion_catalogue():
         return jsonify(selected_products[:100])
 
     except FileNotFoundError:
-
-        return jsonify({
-            "error": "Fashion catalogue file not found."
-        }), 404
+        return jsonify({"error": "Fashion catalogue file not found."}), 404
 
     except Exception:
-
         app.logger.exception("Fashion catalogue loading failed")
 
-        return jsonify({
-            "error": "Could not load fashion catalogue."
-        }), 500
-
+        return jsonify({"error": "Could not load fashion catalogue."}), 500
 
 
 @app.route("/analyze-face", methods=["POST"])
@@ -461,11 +475,15 @@ def analyze_face():
         detector = FaceDetection()
         landmarks = detector.detect_face(photo.read())
         if landmarks is None:
-            return jsonify({"error": "No face detected. Try a clear front-facing image."}), 422
-        return jsonify({
-            "face_shape": detector.get_face_shape(landmarks),
-            "message": "Face shape estimated successfully.",
-        })
+            return jsonify(
+                {"error": "No face detected. Try a clear front-facing image."}
+            ), 422
+        return jsonify(
+            {
+                "face_shape": detector.get_face_shape(landmarks),
+                "message": "Face shape estimated successfully.",
+            }
+        )
     except Exception:
         app.logger.exception("Face analysis failed")
         return jsonify({"error": "Face analysis failed. Check your installation."}), 500
@@ -482,10 +500,12 @@ def get_products():
 
 @app.route("/health")
 def health():
-    return jsonify({
-        "status": "running",
-        "application": "FaceStyle Fashion Recommendation System",
-    })
+    return jsonify(
+        {
+            "status": "running",
+            "application": "FaceStyle Fashion Recommendation System",
+        }
+    )
 
 
 @app.errorhandler(413)

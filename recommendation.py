@@ -1,17 +1,9 @@
-
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 from database import Product
 
-
-FACE_SHAPE_CATEGORIES = {
-    "accessories",
-    "eyewear",
-    "glasses",
-    "sunglasses",
-    "earrings"
-}
+FACE_SHAPE_CATEGORIES = {"accessories", "eyewear", "glasses", "sunglasses", "earrings"}
 
 
 def matches_value(product_value, selected_value):
@@ -34,7 +26,7 @@ def recommend_products(
     age_group="all",
     size="all",
     occasion="all",
-    max_price=None
+    max_price=None,
 ):
 
     preferences = preferences or []
@@ -44,7 +36,6 @@ def recommend_products(
     filtered_products = []
 
     for product in products:
-
         product_audience = (product.audience or "unisex").lower()
 
         if product_audience not in {audience.lower(), "unisex"}:
@@ -70,14 +61,18 @@ def recommend_products(
     product_text = []
 
     for product in filtered_products:
-        product_text.append(" ".join([
-            product.name or "",
-            product.description or "",
-            product.tags or "",
-            product.category or "",
-            product.occasion or "",
-            product.face_shapes or ""
-        ]))
+        product_text.append(
+            " ".join(
+                [
+                    product.name or "",
+                    product.description or "",
+                    product.tags or "",
+                    product.category or "",
+                    product.occasion or "",
+                    product.face_shapes or "",
+                ]
+            )
+        )
 
     preference_text = " ".join(preferences).strip()
 
@@ -85,14 +80,9 @@ def recommend_products(
         vectorizer = TfidfVectorizer(stop_words="english")
 
         try:
-            matrix = vectorizer.fit_transform(
-                product_text + [preference_text]
-            )
+            matrix = vectorizer.fit_transform(product_text + [preference_text])
 
-            scores = cosine_similarity(
-                matrix[-1],
-                matrix[:-1]
-            ).flatten()
+            scores = cosine_similarity(matrix[-1], matrix[:-1]).flatten()
 
         except ValueError:
             scores = [0.0] * len(filtered_products)
@@ -102,7 +92,6 @@ def recommend_products(
     recommendations = []
 
     for product, score in zip(filtered_products, scores):
-
         final_score = float(score)
 
         if (
@@ -112,14 +101,10 @@ def recommend_products(
         ):
             final_score += 0.25
 
-        recommendations.append({
-            **product.to_dict(),
-            "match_score": round(final_score, 3)
-        })
+        recommendations.append(
+            {**product.to_dict(), "match_score": round(final_score, 3)}
+        )
 
-    recommendations.sort(
-        key=lambda item: item["match_score"],
-        reverse=True
-    )
+    recommendations.sort(key=lambda item: item["match_score"], reverse=True)
 
     return recommendations[:12]

@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 import cv2
@@ -7,48 +6,29 @@ import numpy as np
 
 
 class FaceDetection:
-
     def __init__(self):
 
-        model_path = (
-            Path(__file__).resolve().parent
-            / "models"
-            / "face_landmarker.task"
-        )
+        model_path = Path(__file__).resolve().parent / "models" / "face_landmarker.task"
 
         if not model_path.exists():
-            raise FileNotFoundError(
-                f"Face model not found: {model_path}"
-            )
+            raise FileNotFoundError(f"Face model not found: {model_path}")
 
         options = mp.tasks.vision.FaceLandmarkerOptions(
-            base_options=mp.tasks.BaseOptions(
-                model_asset_path=str(model_path)
-            ),
+            base_options=mp.tasks.BaseOptions(model_asset_path=str(model_path)),
             running_mode=mp.tasks.vision.RunningMode.IMAGE,
             num_faces=1,
             min_face_detection_confidence=0.6,
-            min_face_presence_confidence=0.6
+            min_face_presence_confidence=0.6,
         )
 
-        self.detector = (
-            mp.tasks.vision.FaceLandmarker.create_from_options(
-                options
-            )
-        )
+        self.detector = mp.tasks.vision.FaceLandmarker.create_from_options(options)
 
     def detect_face(self, image_bytes):
 
         try:
-            image_array = np.frombuffer(
-                image_bytes,
-                dtype=np.uint8
-            )
+            image_array = np.frombuffer(image_bytes, dtype=np.uint8)
 
-            image = cv2.imdecode(
-                image_array,
-                cv2.IMREAD_COLOR
-            )
+            image = cv2.imdecode(image_array, cv2.IMREAD_COLOR)
 
             if image is None:
                 return None
@@ -58,15 +38,9 @@ class FaceDetection:
             if height < 100 or width < 100:
                 return None
 
-            rgb_image = cv2.cvtColor(
-                image,
-                cv2.COLOR_BGR2RGB
-            )
+            rgb_image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
-            mp_image = mp.Image(
-                image_format=mp.ImageFormat.SRGB,
-                data=rgb_image
-            )
+            mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb_image)
 
             result = self.detector.detect(mp_image)
 
@@ -75,7 +49,7 @@ class FaceDetection:
 
             return result.face_landmarks[0]
 
-        except Exception as error:
+        except (ValueError, TypeError, cv2.error) as error:
             print("Face detection error:", error)
             return None
 
@@ -88,10 +62,14 @@ class FaceDetection:
 
         def distance(first, second):
 
-            return float(np.linalg.norm([
-                points[first].x - points[second].x,
-                points[first].y - points[second].y
-            ]))
+            return float(
+                np.linalg.norm(
+                    [
+                        points[first].x - points[second].x,
+                        points[first].y - points[second].y,
+                    ]
+                )
+            )
 
         # Facial measurements.
         face_length = distance(10, 152)
@@ -99,18 +77,10 @@ class FaceDetection:
         forehead_width = distance(103, 332)
         jaw_width = distance(172, 397)
 
-        measurements = [
-            face_length,
-            cheek_width,
-            forehead_width,
-            jaw_width
-        ]
+        measurements = [face_length, cheek_width, forehead_width, jaw_width]
 
         # Validate measurements.
-        if not all(
-            np.isfinite(value) and value > 0
-            for value in measurements
-        ):
+        if not all(np.isfinite(value) and value > 0 for value in measurements):
             return "unknown"
 
         # Calculate normalized ratios.
@@ -131,16 +101,12 @@ class FaceDetection:
             return "oblong"
 
         if length_ratio <= 1.12:
-
             if jaw_ratio >= 0.85:
                 return "square"
 
             return "round"
 
-        if (
-            forehead_ratio >= 0.90
-            and jaw_ratio <= 0.78
-        ):
+        if forehead_ratio >= 0.90 and jaw_ratio <= 0.78:
             return "heart"
 
         if (

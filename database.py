@@ -1,117 +1,57 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from flask_login import UserMixin
 from flask_sqlalchemy import SQLAlchemy
 
-
 db = SQLAlchemy()
 
 
-
 class User(UserMixin, db.Model):
-
     __tablename__ = "users"
 
     id = db.Column(db.Integer, primary_key=True)
 
-    username = db.Column(
-        db.String(80),
-        nullable=False
-    )
+    username = db.Column(db.String(80), nullable=False)
 
-    email = db.Column(
-        db.String(150),
-        unique=True,
-        nullable=False,
-        index=True
-    )
+    email = db.Column(db.String(150), unique=True, nullable=False, index=True)
 
-    phone_number = db.Column(
-        db.String(20),
-        unique=True,
-        nullable=True,
-        index=True
-    )
-    face_shape = db.Column(
-    db.String(30),
-    nullable=True,
-    default=None
-    )
-    age_group = db.Column(
-    db.String(20),
-    nullable=True,
-    default=None
-)
-    audience = db.Column(
-    db.String(20),
-    nullable=True,
-    default=None
-)
+    phone_number = db.Column(db.String(20), unique=True, nullable=True, index=True)
+    face_shape = db.Column(db.String(30), nullable=True, default=None)
+    age_group = db.Column(db.String(20), nullable=True, default=None)
+    audience = db.Column(db.String(20), nullable=True, default=None)
 
-    password_hash = db.Column(
-        db.String(255),
-        nullable=True,
-        default=None
-    )
+    password_hash = db.Column(db.String(255), nullable=True, default=None)
 
     created_at = db.Column(
-        db.DateTime,
-        default=lambda: datetime.now(timezone.utc),
-        nullable=False
+        db.DateTime, default=lambda: datetime.now(UTC), nullable=False
     )
 
     passkeys = db.relationship(
-        "PasskeyCredential",
-        backref="user",
-        lazy=True,
-        cascade="all, delete-orphan"
-    )   
-
+        "PasskeyCredential", backref="user", lazy=True, cascade="all, delete-orphan"
+    )
 
 
 class PasskeyCredential(db.Model):
-
     __tablename__ = "passkey_credentials"
 
     id = db.Column(db.Integer, primary_key=True)
 
-    user_id = db.Column(
-        db.Integer,
-        db.ForeignKey("users.id"),
-        nullable=False
-    )
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
 
-    credential_id = db.Column(
-        db.String(1024),
-        unique=True,
-        nullable=False
-    )
+    credential_id = db.Column(db.String(1024), unique=True, nullable=False)
 
-    public_key = db.Column(
-        db.Text,
-        nullable=False
-    )
+    public_key = db.Column(db.Text, nullable=False)
 
-    sign_count = db.Column(
-        db.BigInteger,
-        default=0,
-        nullable=False
-    )
+    sign_count = db.Column(db.BigInteger, default=0, nullable=False)
 
-    transports = db.Column(
-        db.Text,
-        nullable=True
-    )
+    transports = db.Column(db.Text, nullable=True)
 
     created_at = db.Column(
-        db.DateTime,
-        default=lambda: datetime.now(timezone.utc),
-        nullable=False
+        db.DateTime, default=lambda: datetime.now(UTC), nullable=False
     )
 
 
 class Product(db.Model):
-
     __tablename__ = "products"
 
     id = db.Column(db.Integer, primary_key=True)
@@ -145,7 +85,6 @@ class Product(db.Model):
 
     availability = db.Column(db.String(30), default="unknown")
 
-    
     def to_dict(self):
         return {
             "id": self.id,
@@ -163,5 +102,5 @@ class Product(db.Model):
             "merchant": self.merchant,
             "product_url": self.product_url,
             "image_url": self.image_url,
-            "availability": self.availability
+            "availability": self.availability,
         }

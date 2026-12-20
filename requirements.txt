@@ -1,9 +1,11 @@
 
 
+
 Flask
 Flask-SQLAlchemy
 Flask-Login
 Flask-WTF
+Flask-Mail
 webauthn
 opencv-python
 mediapipe
@@ -12,3 +14,5 @@ pandas
 scikit-learn
 Pillow
 python-dotenv
+pyarrow
+pytest
