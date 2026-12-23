@@ -187,3 +187,11 @@ This project is currently under development. New features and improvements are b
 ## Developer
 
 Developed by Murududla Poorna Pradeep
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, testing, and privacy guidelines.
+
+## License
+
+The project code is available under the [MIT license](LICENSE). Third-party datasets and model assets may have separate terms.
