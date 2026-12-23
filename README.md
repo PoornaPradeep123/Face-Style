@@ -116,8 +116,8 @@ This generates the product catalogue JSON file and extracts the product images i
 Clone the repository:
 
 ```bash
-git clone https://github.com/PoornaPradeep123/FaceStyle.git
-cd FaceStyle
+git clone https://github.com/PoornaPradeep123/Face-Style.git
+cd Face-Style
 ```
 
 Create a virtual environment:
